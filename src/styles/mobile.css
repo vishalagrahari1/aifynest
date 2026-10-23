@@ -58,23 +58,47 @@
 
   /* --- 3. MOBILE TYPOGRAPHY & HEADINGS --- */
   h1 {
-    font-size: clamp(1.6rem, 5.5vw, 2.2rem) !important;
-    line-height: 1.2 !important;
-    letter-spacing: -0.03em !important;
+    font-size: clamp(1.45rem, 5vw, 1.85rem) !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.015em !important;
     font-weight: 800 !important;
+    text-wrap: balance !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
   }
 
   h2 {
-    font-size: clamp(1.3rem, 4.2vw, 1.65rem) !important;
-    line-height: 1.25 !important;
-    letter-spacing: -0.02em !important;
-    font-weight: 800 !important;
+    font-size: clamp(1.2rem, 4vw, 1.45rem) !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.01em !important;
+    font-weight: 700 !important;
+    text-wrap: balance !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
   }
 
   h3 {
-    font-size: clamp(1.05rem, 3.2vw, 1.25rem) !important;
-    line-height: 1.3 !important;
+    font-size: clamp(1.05rem, 3.4vw, 1.22rem) !important;
+    line-height: 1.35 !important;
+    letter-spacing: normal !important;
     font-weight: 700 !important;
+    text-wrap: balance !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+
+  h4 {
+    font-size: clamp(0.95rem, 2.8vw, 1.08rem) !important;
+    line-height: 1.4 !important;
+    letter-spacing: normal !important;
+    font-weight: 600 !important;
+    text-wrap: balance !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+
+  h1, h2, h3, h4, h5, h6, [id] {
+    scroll-margin-top: 84px !important;
   }
 
   /* --- 4. TOUCH-OPTIMIZED NATIVE APP BUTTONS --- */
@@ -399,12 +423,17 @@
     transform: scale(0.94) !important;
   }
 
-  /* Global Word Wrap & Viewport Protection */
-  p, h1, h2, h3, h4, h5, h6, span, li, div, button {
+  /* Global Viewport Protection: Clean word wrapping without cutting words mid-syllable */
+  p, h1, h2, h3, h4, h5, h6, span, li, div, button, a {
     max-width: 100% !important;
     overflow-wrap: break-word !important;
-    word-break: break-word !important;
+    word-break: normal !important;
+    hyphens: manual !important;
     box-sizing: border-box !important;
+  }
+
+  p {
+    text-wrap: pretty !important;
   }
 
   /* --- 10. RESPONSIVE DASHBOARD & TABLES --- */
@@ -555,11 +584,24 @@
   }
 
   h1 {
-    font-size: 1.6rem !important;
+    font-size: 1.5rem !important;
+    line-height: 1.25 !important;
+    text-wrap: balance !important;
+    word-break: normal !important;
   }
 
   h2 {
-    font-size: 1.3rem !important;
+    font-size: 1.25rem !important;
+    line-height: 1.3 !important;
+    text-wrap: balance !important;
+    word-break: normal !important;
+  }
+
+  h3 {
+    font-size: 1.08rem !important;
+    line-height: 1.35 !important;
+    text-wrap: balance !important;
+    word-break: normal !important;
   }
 
   .footer-bottom {

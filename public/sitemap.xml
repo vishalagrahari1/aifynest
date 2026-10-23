@@ -96,6 +96,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://aifynest.com/blog/best-ai-shape-builder-tools-2026</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://aifynest.com/blog/best-ai-wig-design-software-tools-2026</loc>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -231,6 +236,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://aifynest.com/tools/chatgpt</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://aifynest.com/tools/let-s-enhance</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -316,22 +326,17 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aifynest.com/tools/midjourney</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://aifynest.com/tools/elevenlabs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aifynest.com/tools/playht</loc>
+    <loc>https://aifynest.com/tools/midjourney</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aifynest.com/tools/chatgpt</loc>
+    <loc>https://aifynest.com/tools/playht</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -386,11 +391,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://aifynest.com/tools/perplexity</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://aifynest.com/tools/pika</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -401,7 +401,22 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://aifynest.com/tools/elicit</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://aifynest.com/tools/perplexity</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://aifynest.com/tools/descript</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://aifynest.com/tools/predis-ai</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -417,16 +432,6 @@
   </url>
   <url>
     <loc>https://aifynest.com/tools/mubert</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://aifynest.com/tools/predis-ai</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://aifynest.com/tools/elicit</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -4,9 +4,10 @@ import { Check, Copy } from './Icons';
 
 interface MarkdownRendererProps {
   content: string;
+  skipLeadingTitle?: boolean;
 }
 
-export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
+export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, skipLeadingTitle = true }) => {
   if (!content) return null;
 
   const lines = content.split('\n');
@@ -39,41 +40,32 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
     const bodyRows = validRows.slice(1).map(parseRow);
 
     blocks.push(
-      <div key={`table-${blockKey++}`} style={{ overflowX: 'auto', margin: '24px 0' }}>
-        <table
-          className="data-table"
-          style={{
-            width: '100%',
-            borderCollapse: 'collapse',
-            fontSize: '14px',
-            backgroundColor: 'var(--bg-card)',
-            border: '1px solid var(--border-color)',
-            borderRadius: 'var(--radius-md)',
-          }}
-        >
-          {headerCells.length > 0 && (
-            <thead>
-              <tr style={{ backgroundColor: 'var(--bg-tertiary)', borderBottom: '2px solid var(--border-color)' }}>
-                {headerCells.map((cell, i) => (
-                  <th key={i} style={{ padding: '12px 16px', textAlign: 'left', fontWeight: 'bold', color: 'var(--text-primary)' }}>
-                    {renderInline(cell)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-          )}
-          <tbody>
-            {bodyRows.map((row, rIdx) => (
-              <tr key={rIdx} style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: rIdx % 2 === 1 ? 'rgba(0,0,0,0.015)' : 'transparent' }}>
-                {row.map((cell, cIdx) => (
-                  <td key={cIdx} style={{ padding: '12px 16px', color: 'var(--text-secondary)' }}>
-                    {renderInline(cell)}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div key={`table-${blockKey++}`} className="article-table-wrapper">
+        <div className="table-scroll-hint">
+          <span>⇄ Scroll horizontally to view full table</span>
+        </div>
+        <div className="table-inner-scroll">
+          <table className="article-data-table">
+            {headerCells.length > 0 && (
+              <thead>
+                <tr>
+                  {headerCells.map((cell, i) => (
+                    <th key={i}>{renderInline(cell)}</th>
+                  ))}
+                </tr>
+              </thead>
+            )}
+            <tbody>
+              {bodyRows.map((row, rIdx) => (
+                <tr key={rIdx}>
+                  {row.map((cell, cIdx) => (
+                    <td key={cIdx}>{renderInline(cell)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     );
   };
@@ -87,18 +79,9 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
     const ListTag = isOl ? 'ol' : 'ul';
 
     blocks.push(
-      <ListTag
-        key={`list-${blockKey++}`}
-        style={{
-          margin: '16px 0 24px 24px',
-          padding: 0,
-          color: 'var(--text-primary)',
-          fontSize: '16px',
-          lineHeight: '1.8',
-        }}
-      >
+      <ListTag key={`list-${blockKey++}`} className="article-list">
         {items.map((item, idx) => (
-          <li key={idx} style={{ marginBottom: '8px' }}>
+          <li key={idx}>
             {renderInline(item)}
           </li>
         ))}
@@ -140,18 +123,14 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
       blocks.push(
         <div
           key={`alert-${blockKey++}`}
+          className="markdown-alert"
           style={{
-            margin: '24px 0',
-            padding: '16px 20px',
             backgroundColor: style.bg,
             borderLeft: `4px solid ${style.border}`,
-            borderRadius: '6px',
             color: style.text,
-            fontSize: '15px',
-            lineHeight: '1.7',
           }}
         >
-          <div style={{ fontWeight: '700', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <div className="markdown-alert-header">
             <span>{style.icon}</span>
           </div>
           <div>{renderInline(cleanText)}</div>
@@ -159,20 +138,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
       );
     } else {
       blocks.push(
-        <blockquote
-          key={`quote-${blockKey++}`}
-          style={{
-            margin: '24px 0',
-            padding: '16px 24px',
-            backgroundColor: 'var(--color-primary-light)',
-            borderLeft: '4px solid var(--color-primary)',
-            borderRadius: '0 var(--radius-md) var(--radius-md) 0',
-            color: 'var(--text-primary)',
-            fontSize: '16px',
-            fontStyle: 'italic',
-            lineHeight: '1.7',
-          }}
-        >
+        <blockquote key={`quote-${blockKey++}`}>
           {renderInline(cleanText)}
         </blockquote>
       );
@@ -199,9 +165,22 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
     flushCodeBlock();
   };
 
+  let skippedLeadingH1 = false;
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const trimmed = line.trim();
+
+    // Check if we should skip the leading H1 (since BlogDetail already displays the main H1)
+    if (skipLeadingTitle && !skippedLeadingH1) {
+      if (trimmed.startsWith('# ')) {
+        skippedLeadingH1 = true;
+        continue;
+      }
+      if (trimmed) {
+        skippedLeadingH1 = true;
+      }
+    }
 
     // Code block toggle ```
     if (trimmed.startsWith('```')) {
@@ -294,7 +273,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
     if (trimmed === '---' || trimmed === '***' || trimmed === '___') {
       flushAll();
       blocks.push(
-        <hr key={`hr-${blockKey++}`} style={{ border: '0', borderTop: '1px solid var(--border-color)', margin: '36px 0' }} />
+        <hr key={`hr-${blockKey++}`} />
       );
       continue;
     }
@@ -311,7 +290,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
       const rawText = trimmed.replace(/^#\s+/, '');
       const slug = rawText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       blocks.push(
-        <h1 id={slug} key={`h1-${blockKey++}`} style={{ fontSize: '2.1rem', fontWeight: 800, margin: '36px 0 18px 0', color: 'var(--text-primary)', lineHeight: '1.25' }}>
+        <h1 id={slug} key={`h1-${blockKey++}`} className="article-h1">
           {renderInline(rawText)}
         </h1>
       );
@@ -323,7 +302,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
       const rawText = trimmed.replace(/^##\s+/, '');
       const slug = rawText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       blocks.push(
-        <h2 id={slug} key={`h2-${blockKey++}`} style={{ fontSize: '1.55rem', fontWeight: 700, margin: '32px 0 16px 0', color: 'var(--text-primary)', lineHeight: '1.3', borderBottom: '1px solid var(--border-color)', paddingBottom: '10px' }}>
+        <h2 id={slug} key={`h2-${blockKey++}`} className="article-h2">
           {renderInline(rawText)}
         </h2>
       );
@@ -335,7 +314,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
       const rawText = trimmed.replace(/^###\s+/, '');
       const slug = rawText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       blocks.push(
-        <h3 id={slug} key={`h3-${blockKey++}`} style={{ fontSize: '1.25rem', fontWeight: 700, margin: '26px 0 12px 0', color: 'var(--text-primary)', lineHeight: '1.35' }}>
+        <h3 id={slug} key={`h3-${blockKey++}`} className="article-h3">
           {renderInline(rawText)}
         </h3>
       );
@@ -347,7 +326,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
       const rawText = trimmed.replace(/^####\s+/, '');
       const slug = rawText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       blocks.push(
-        <h4 id={slug} key={`h4-${blockKey++}`} style={{ fontSize: '1.1rem', fontWeight: 600, margin: '20px 0 10px 0', color: 'var(--text-primary)' }}>
+        <h4 id={slug} key={`h4-${blockKey++}`} className="article-h4">
           {renderInline(rawText)}
         </h4>
       );
@@ -356,7 +335,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
 
     // Regular Paragraph
     blocks.push(
-      <p key={`p-${blockKey++}`} style={{ fontSize: '17px', color: 'var(--text-primary)', lineHeight: '1.8', margin: '0 0 20px 0' }}>
+      <p key={`p-${blockKey++}`} className="article-p">
         {renderInline(trimmed)}
       </p>
     );
@@ -364,7 +343,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
 
   flushAll();
 
-  return <div className="markdown-body" style={{ wordBreak: 'break-word' }}>{blocks}</div>;
+  return <div className="markdown-body">{blocks}</div>;
 };
 
 // Component for Fenced Code Block with Copy button
@@ -481,7 +460,7 @@ function renderInline(text: string): React.ReactNode {
 
     // Bold **text**
     if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={idx} style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{part.slice(2, -2)}</strong>;
+      return <strong key={idx}>{part.slice(2, -2)}</strong>;
     }
 
     // Italic *text*
@@ -520,7 +499,6 @@ function renderInline(text: string): React.ReactNode {
           href={url}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
-          style={{ color: 'var(--color-primary)', textDecoration: 'underline', fontWeight: 600 }}
         >
           {linkText}
         </a>

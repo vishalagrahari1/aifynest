@@ -227,7 +227,7 @@ export const Blog: React.FC = () => {
               </span>
             </Link>
 
-            <div style={{ padding: '32px 32px 32px 0', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '16px' }}>
+            <div className="featured-post-text-box" style={{ padding: '28px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <Calendar size={13} /> {featuredPost.date}
@@ -490,6 +490,14 @@ export const Blog: React.FC = () => {
           </div>
         )}
       </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .featured-post-text-box {
+            padding: 20px 16px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useDatabase } from '../context/DatabaseContext';
 import { SEOHead } from '../components/shared/SEOHead';
-import { ArrowLeft, Copy, Check, Clock, Calendar, User, BookOpen } from '../components/shared/Icons';
+import { ArrowLeft, Copy, Check, Clock, Calendar, User, BookOpen, ChevronDown } from '../components/shared/Icons';
 import { getToolLogoUrl, handleLogoError } from '../utils/toolHelpers';
 import { MarkdownRenderer } from '../components/shared/MarkdownRenderer';
 
@@ -13,6 +13,7 @@ export const BlogDetail: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [copiedLink, setCopiedLink] = useState(false);
   const [activeTocId, setActiveTocId] = useState<string>('');
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
 
   // Scroll Progress Bar
   useEffect(() => {
@@ -188,15 +189,15 @@ export const BlogDetail: React.FC = () => {
         schemaMarkup={schemaMarkup}
       />
 
-      <div className="container section" style={{ maxWidth: '1100px', padding: '32px 16px' }}>
+      <div className="container section blog-detail-container">
         {/* Breadcrumb Navigation */}
-        <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '20px', display: 'flex', gap: '6px', alignItems: 'center' }}>
+        <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginBottom: '18px', display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
           <Link to="/" style={{ color: 'var(--text-muted)' }}>Home</Link>
           <span>&gt;</span>
           <Link to="/blog" style={{ color: 'var(--text-muted)' }}>Blog</Link>
           <span>&gt;</span>
-          <span style={{ color: 'var(--text-primary)', fontWeight: 500, maxWidth: '240px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-            {post.title}
+          <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
+            {post.category || 'Guide'}
           </span>
         </div>
 
@@ -210,7 +211,7 @@ export const BlogDetail: React.FC = () => {
             fontSize: '13px',
             fontWeight: 600,
             color: 'var(--color-primary)',
-            marginBottom: '24px',
+            marginBottom: '20px',
             textDecoration: 'none'
           }}
         >
@@ -219,7 +220,7 @@ export const BlogDetail: React.FC = () => {
         </Link>
 
         {/* HERO HEADER */}
-        <header style={{ marginBottom: '32px' }}>
+        <header className="article-hero-header">
           {post.category && (
             <span
               style={{
@@ -232,39 +233,20 @@ export const BlogDetail: React.FC = () => {
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: '0.04em',
-                marginBottom: '16px'
+                marginBottom: '14px'
               }}
             >
               {post.category}
             </span>
           )}
 
-          <h1
-            style={{
-              fontSize: 'clamp(1.8rem, 4vw, 2.75rem)',
-              fontWeight: 800,
-              lineHeight: '1.2',
-              color: 'var(--text-primary)',
-              marginBottom: '20px',
-              letterSpacing: '-0.02em'
-            }}
-          >
+          <h1 className="article-hero-title">
             {post.title}
           </h1>
 
           {/* Author & Meta Row */}
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '16px',
-              paddingBottom: '20px',
-              borderBottom: '1px solid var(--border-color)'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '13px', color: 'var(--text-secondary)' }}>
+          <div className="article-meta-row">
+            <div className="article-meta-info">
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600, color: 'var(--text-primary)' }}>
                 <User size={15} style={{ color: 'var(--color-primary)' }} />
                 <span>{post.author || 'AIFynest Editorial Team'}</span>
@@ -280,7 +262,7 @@ export const BlogDetail: React.FC = () => {
             </div>
 
             {/* Quick Share Buttons */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div className="article-share-buttons">
               <button
                 onClick={handleCopyLink}
                 type="button"
@@ -288,7 +270,7 @@ export const BlogDetail: React.FC = () => {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  padding: '6px 14px',
+                  padding: '6px 12px',
                   borderRadius: '20px',
                   backgroundColor: 'var(--bg-tertiary)',
                   border: '1px solid var(--border-color)',
@@ -299,7 +281,7 @@ export const BlogDetail: React.FC = () => {
                 }}
               >
                 {copiedLink ? <Check size={14} style={{ color: 'var(--color-success)' }} /> : <Copy size={14} />}
-                <span>{copiedLink ? 'Link Copied!' : 'Copy Link'}</span>
+                <span>{copiedLink ? 'Copied!' : 'Copy'}</span>
               </button>
 
               <a
@@ -351,11 +333,11 @@ export const BlogDetail: React.FC = () => {
 
         {/* Hero Featured Image */}
         {post.image && (
-          <div style={{ marginBottom: '36px', borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid var(--border-color)', boxShadow: 'var(--shadow-md)', backgroundColor: 'var(--bg-card)' }}>
+          <div className="article-featured-image-box">
             <img
               src={post.image}
               alt={post.title}
-              style={{ width: '100%', height: 'auto', display: 'block' }}
+              className="article-featured-image"
             />
           </div>
         )}
@@ -363,36 +345,73 @@ export const BlogDetail: React.FC = () => {
         {/* TWO COLUMN ARTICLE LAYOUT */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 300px', gap: '40px' }} className="blog-article-grid">
           {/* LEFT MAIN ARTICLE COLUMN */}
-          <main>
+          <main style={{ minWidth: 0, width: '100%' }}>
             {/* Lead Excerpt Summary Box */}
             {post.excerpt && (
-              <div
-                style={{
-                  padding: '20px 24px',
-                  backgroundColor: 'var(--bg-card)',
-                  borderLeft: '4px solid var(--color-primary)',
-                  border: '1px solid var(--border-color)',
-                  borderLeftWidth: '4px',
-                  borderRadius: 'var(--radius-md)',
-                  marginBottom: '32px',
-                  fontSize: '17px',
-                  fontWeight: 500,
-                  lineHeight: '1.6',
-                  color: 'var(--text-primary)'
-                }}
-              >
+              <div className="article-lead-excerpt">
                 {post.excerpt}
               </div>
             )}
 
+            {/* Mobile Quick Navigation Accordion */}
+            {tocItems.length > 0 && (
+              <div className="mobile-toc-box">
+                <button
+                  type="button"
+                  onClick={() => setMobileTocOpen(!mobileTocOpen)}
+                  className="mobile-toc-btn"
+                  aria-expanded={mobileTocOpen}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <BookOpen size={16} style={{ color: 'var(--color-primary)' }} />
+                    <span>Table of Contents</span>
+                    <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>({tocItems.length} sections)</span>
+                  </div>
+                  <ChevronDown
+                    size={16}
+                    style={{
+                      transform: mobileTocOpen ? 'rotate(180deg)' : 'none',
+                      transition: 'transform 0.2s ease',
+                      color: 'var(--text-muted)'
+                    }}
+                  />
+                </button>
+                {mobileTocOpen && (
+                  <nav className="mobile-toc-dropdown">
+                    {tocItems.map((item) => {
+                      const isActive = activeTocId === item.id;
+                      return (
+                        <a
+                          key={item.id}
+                          href={`#${item.id}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            const el = document.getElementById(item.id);
+                            if (el) {
+                              el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                              setActiveTocId(item.id);
+                              setMobileTocOpen(false);
+                            }
+                          }}
+                          className={`mobile-toc-link ${item.level === 3 ? 'level-3' : 'level-2'} ${isActive ? 'active' : ''}`}
+                        >
+                          {item.text}
+                        </a>
+                      );
+                    })}
+                  </nav>
+                )}
+              </div>
+            )}
+
             {/* Main Article Body Rendered with Upgraded MarkdownRenderer */}
-            <article style={{ fontSize: '17px', lineHeight: '1.8' }}>
-              <MarkdownRenderer content={post.content} />
+            <article style={{ minWidth: 0, width: '100%' }}>
+              <MarkdownRenderer content={post.content} skipLeadingTitle={true} />
             </article>
           </main>
 
-          {/* RIGHT STICKY SIDEBAR COLUMN */}
-          <aside style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+          {/* RIGHT STICKY SIDEBAR COLUMN (DESKTOP) */}
+          <aside style={{ display: 'flex', flexDirection: 'column', gap: '28px' }} className="blog-sidebar-column">
             {/* Table of Contents (TOC) */}
             {tocItems.length > 0 && (
               <div
@@ -521,11 +540,11 @@ export const BlogDetail: React.FC = () => {
 
         {/* BOTTOM SECTION: RELATED ARTICLES */}
         {relatedPosts.length > 0 && (
-          <section style={{ marginTop: '64px', paddingTop: '40px', borderTop: '1px solid var(--border-color)' }}>
-            <h2 style={{ fontSize: '20px', fontWeight: 'bold', marginBottom: '24px', color: 'var(--text-primary)' }}>
+          <section style={{ marginTop: '56px', paddingTop: '36px', borderTop: '1px solid var(--border-color)' }}>
+            <h2 style={{ fontSize: '1.35rem', fontWeight: 'bold', marginBottom: '20px', color: 'var(--text-primary)' }}>
               Related Guides & Articles
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '24px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '20px' }} className="related-articles-grid">
               {relatedPosts.map((rel) => (
                 <Link
                   key={rel.slug}
@@ -569,6 +588,15 @@ export const BlogDetail: React.FC = () => {
       <style>{`
         @media (max-width: 860px) {
           .blog-article-grid {
+            grid-template-columns: 1fr !important;
+            gap: 24px !important;
+          }
+          .blog-sidebar-column {
+            order: 2 !important;
+          }
+        }
+        @media (max-width: 600px) {
+          .related-articles-grid {
             grid-template-columns: 1fr !important;
           }
         }
