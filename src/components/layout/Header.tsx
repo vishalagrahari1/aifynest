@@ -351,7 +351,8 @@ export const Header: React.FC = () => {
         </div>
       )}
       <header
-      style={{
+        className="site-header"
+        style={{
         position: 'sticky',
         top: 0,
         zIndex: 100,

@@ -24,8 +24,9 @@
     padding: 24px 0 !important;
   }
 
-  /* --- 2. MOBILE APP HEADER --- */
-  header {
+  /* --- 2. MOBILE APP HEADER (Site Navigation Bar Only) --- */
+  header.site-header,
+  .site-header {
     height: 64px !important;
     padding: 0 12px !important;
     background: rgba(15, 23, 42, 0.85) !important;
@@ -34,8 +35,23 @@
     border-bottom: 1px solid var(--border-color) !important;
   }
 
-  [data-theme='light'] header {
+  [data-theme='light'] header.site-header,
+  [data-theme='light'] .site-header {
     background: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  /* Ensure article hero headers are never constrained by the site nav height */
+  header.article-hero-header,
+  .article-hero-header {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: none !important;
+    margin-bottom: 24px !important;
   }
 
   .desktop-nav,
